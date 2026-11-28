@@ -3,37 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <title>Estadística Matemática · Guía</title>
 <meta name="description" content="Guía interactiva de Estadística Matemática (FCNM–ESPOL): transformaciones, estadísticos de orden, χ², t, F y TLC con simulaciones y ejercicios resueltos.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/theme.js"></script>
-<style>
-  .hero { padding: 8px 0 4px; }
-  .hero h1 { font-size: clamp(30px, 5vw, 44px); }
-  .progress { display: flex; align-items: center; gap: 12px; font-family: var(--font-ui); font-size: 14px; color: var(--muted); margin: 10px 0 0; }
-  .bar { flex: 1; max-width: 320px; height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
-  .bar > i { display: block; height: 100%; width: 0; background: var(--good); transition: width .3s; }
-  .group-title { font-family: var(--font-ui); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 26px 0 0; }
-  .traps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-  .traps .box { margin: 0; }
-  .steps-mini { counter-reset: s; list-style: none; padding: 0; display: grid; gap: 8px; }
-  .steps-mini li { counter-increment: s; padding-left: 34px; position: relative; }
-  .steps-mini li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font: 700 13px/24px var(--font-ui); text-align: center; }
-</style>
 </head>
 <body data-page="inicio" data-root="">
 <main id="contenido">
 
   <header class="page-head hero hero-enhanced">
-    <div class="hero-badge"><span class="hero-dot"></span>FCNM · ESPOL · II PAO 2026</div>
+    <svg class="hero-bg-svg" viewBox="0 0 420 180" fill="none" aria-hidden="true">
+      <path d="M 20 152 C 110 152, 155 28, 210 28 C 265 28, 310 152, 400 152 Z" fill="currentColor" fill-opacity="0.06"/>
+      <line x1="12" y1="152" x2="408" y2="152" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"/>
+      <line x1="210" y1="24" x2="210" y2="152" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" stroke-opacity="0.55"/>
+      <path d="M 20 152 C 110 152, 155 28, 210 28 C 265 28, 310 152, 400 152" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <div class="hero-badge"><span class="pulse-dot" aria-hidden="true"></span>FCNM · ESPOL · II PAO 2026</div>
     <h1>Estadística Matemática, <span class="gradient-text">explicada con calma</span></h1>
     <p class="lead">Las clases del curso reescritas desde cero, con cada ejemplo y ejercicio resuelto paso a paso, simulaciones interactivas para ver los teoremas en vivo y guías completas para resolver los deberes.</p>
+    <div class="hero-actions">
+      <a class="btn primary" id="cta-next" href="temas/repaso.html">Empezar ruta →</a>
+      <a class="btn" href="herramientas/formulario.html">Formulario completo</a>
+      <a class="btn" href="herramientas/tablas.html">Tablas estadísticas</a>
+    </div>
+    <div class="hero-meta" aria-label="Resumen de la guía">
+      <span>17 clases</span>
+      <span>504+ ejercicios resueltos</span>
+      <span>Simulaciones interactivas</span>
+    </div>
     <div class="progress-box">
       <div class="progress">
         <span id="prog-txt">Progreso</span>
-        <div class="bar"><i id="prog-bar"></i></div>
-        <span id="prog-pct" class="prog-pct">0%</span>
+        <progress id="prog-bar" class="prog-bar" max="100" value="0" aria-labelledby="prog-txt"></progress>
+        <span id="prog-pct" class="progress-pct">0%</span>
       </div>
     </div>
   </header>
@@ -80,7 +88,7 @@
     <p class="small muted">Las carpetas están junto a esta guía: <code>Clases/</code>, <code>Formularios/</code>, <code>Tablas/</code> y <code>Deberes/Ejercicios/</code>. La guía se actualiza cada vez que se agrega una clase, una tabla o un deber nuevo.</p>
     <div class="table-wrap">
       <table class="tabla text-left">
-        <thead><tr><th>Fuente</th><th>Dónde se trabaja</th></tr></thead>
+        <thead><tr><th scope="col">Fuente</th><th scope="col">Dónde se trabaja</th></tr></thead>
         <tbody>
           <tr><td>Formularios 1 y 2 (Estadística I)</td><td><a href="temas/repaso.html">Repaso exprés</a> (la notación de toda la guía sale de aquí)</td></tr>
           <tr><td>Resumen de fórmulas (Est. I + Est Mat)</td><td><a href="herramientas/formulario.html">Formulario completo</a> (se amplía con cada clase)</td></tr>
@@ -113,8 +121,8 @@
   </section>
 
 </main>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="assets/js/stats.js"></script>
 <script src="assets/js/plot.js"></script>
 <script src="assets/js/site.js"></script>
@@ -124,26 +132,45 @@
   const { el, store } = EM.ui;
   const host = document.getElementById('ruta-cards');
   let total = 0, done = 0;
+  let firstPending = null;
   for (const g of EM.SITE) {
     if (g.group === 'Inicio') continue;
-    host.append(el('div', { class: 'group-title' }, g.group));
+    let gDone = 0;
     const cards = el('div', { class: 'cards' });
     for (const it of g.items) {
       const ok = store.get('em-done-' + it.id) === '1';
-      total++; if (ok) done++;
+      total++;
+      if (ok) { done++; gDone++; }
       const parts = it.title.split(' · ');
+      if (!ok && !firstPending) firstPending = { it, parts };
       cards.append(el('a', { class: 'card' + (ok ? ' done' : ''), href: it.href },
-        el('span', { class: 'tag' }, (ok ? '✓ ' : '') + (parts.length > 1 ? parts[0] : g.group)),
+        el('span', { class: 'tag' }, parts.length > 1 ? parts[0] : g.group),
+        ok ? el('span', { class: 'done-pill' }, '✓ Estudiada') : null,
         el('h3', {}, parts.length > 1 ? parts.slice(1).join(' · ') : it.title),
         el('p', {}, it.desc || '')));
     }
-    host.append(cards);
+    host.append(
+      el('div', { class: 'group-head' },
+        el('div', { class: 'group-title' }, g.group),
+        el('span', { class: 'group-count' }, `${gDone}/${g.items.length}`)),
+      cards);
   }
   const pct = total ? Math.round(100 * done / total) : 0;
   document.getElementById('prog-txt').textContent = `Progreso: ${done}/${total} secciones`;
-  document.getElementById('prog-bar').style.width = pct + '%';
+  document.getElementById('prog-bar').value = pct;
   const pctEl = document.getElementById('prog-pct');
   if (pctEl) pctEl.textContent = pct + '%';
+
+  const cta = document.getElementById('cta-next');
+  if (cta) {
+    if (firstPending && done > 0) {
+      cta.setAttribute('href', firstPending.it.href);
+      cta.textContent = `Continuar: ${firstPending.parts[0]} →`;
+    } else if (!firstPending && total > 0) {
+      cta.setAttribute('href', 'herramientas/formulario.html');
+      cta.textContent = 'Repasar formulario →';
+    }
+  }
 })();
 </script>
 </body>

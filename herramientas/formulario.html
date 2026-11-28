@@ -3,9 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <title>Formulario completo · Estadística I + Est Mat</title>
 <meta name="description" content="Formulario de la guía: definiciones, modelos, FGM, transformaciones, estadísticos de orden, χ², t, F, TLC, estimación, suficiencia, familia exponencial, Rao–Blackwell y MVUE, modos de convergencia, Borel–Cantelli, leyes de los grandes números, Método Delta ampliado y valores extremos, con la notación de Estadística I y de Estadística Matemática.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="../assets/css/style.css">
 <script src="../assets/js/theme.js"></script>
 <style>
@@ -144,7 +149,7 @@
     <p>Parametrizaciones del Formulario 2. Si $X_i$ son independientes, las FGM se multiplican (§3).</p>
     <div class="table-wrap">
       <table class="tabla compact">
-        <thead><tr><th class="f">Modelo</th><th class="f">$\P(X=x)$ o $f_X(x)$</th><th class="m">$\E(X)$</th><th class="m">$\Var(X)$</th><th class="f">$M_X(t)$</th></tr></thead>
+        <thead><tr><th scope="col" class="f">Modelo</th><th scope="col" class="f">$\P(X=x)$ o $f_X(x)$</th><th scope="col" class="m">$\E(X)$</th><th scope="col" class="m">$\Var(X)$</th><th scope="col" class="f">$M_X(t)$</th></tr></thead>
         <tbody>
           <tr><td class="f">$\text{Ber}(p)$</td><td class="f">$p^x(1-p)^{1-x},\ x\in\{0,1\}$</td><td class="m">$p$</td><td class="m">$p(1-p)$</td><td class="f">$pe^t+1-p$</td></tr>
           <tr><td class="f">$\text{Bin}(n,p)$</td><td class="f">$\binom nx p^x(1-p)^{n-x},\ x=0,\dots,n$</td><td class="m">$np$</td><td class="m">$np(1-p)$</td><td class="f">$(pe^t+1-p)^n$</td></tr>
@@ -167,7 +172,7 @@
     <p>Acumulada $F_X(x)=\P(X\le x)$ de los modelos de la tabla anterior. $\lfloor x\rfloor$ es la parte entera; $I_x(a,b)$ es la beta incompleta regularizada y $P(a,z)=\gamma(a,z)/\Gamma(a)$ la gamma incompleta regularizada. Cuando aparece una suma o una función especial, no hay forma elemental cerrada.</p>
     <div class="table-wrap">
       <table class="tabla compact">
-        <thead><tr><th class="f">Modelo</th><th class="f">$F_X(x)=\P(X\le x)$</th></tr></thead>
+        <thead><tr><th scope="col" class="f">Modelo</th><th scope="col" class="f">$F_X(x)=\P(X\le x)$</th></tr></thead>
         <tbody>
           <tr><td class="f">$\text{Ber}(p)$</td><td class="f">$\begin{cases}0, & x&lt;0\\ 1-p, & 0\le x&lt;1\\ 1, & x\ge1\end{cases}$</td></tr>
           <tr><td class="f">$\text{Bin}(n,p)$</td><td class="f">$\displaystyle\sum_{k=0}^{\lfloor x\rfloor}\binom nk p^k(1-p)^{n-k}$</td></tr>
@@ -371,7 +376,7 @@
     <div class="box definicion"><span class="box-title">Corrección por continuidad ($X$ entera)</span>
       <p>Escribe el evento con $\le$ o $\ge$ y extremos enteros, luego ensancha medio punto hacia afuera:</p>
       <div class="table-wrap"><table class="tabla compact">
-        <thead><tr><th class="f">Evento</th><th class="f">Aproximación</th></tr></thead>
+        <thead><tr><th scope="col" class="f">Evento</th><th scope="col" class="f">Aproximación</th></tr></thead>
         <tbody>
           <tr><td class="f">$X\le k$</td><td class="f">$\Phi\big(\frac{k+0.5-\mu_X}{\sigma_X}\big)$</td></tr>
           <tr><td class="f">$X&lt;k$</td><td class="f">$\Phi\big(\frac{k-0.5-\mu_X}{\sigma_X}\big)$</td></tr>
@@ -412,7 +417,7 @@
       <div class="table-wrap">
         <table class="tabla compact">
           <thead>
-            <tr><th class="f">Estimador</th><th class="f">Esperanza $\E$</th><th class="m">Sesgo $B$</th><th class="f">Varianza $\Var$</th><th class="f">$\text{MSE}$</th></tr>
+            <tr><th scope="col" class="f">Estimador</th><th scope="col" class="f">Esperanza $\E$</th><th scope="col" class="m">Sesgo $B$</th><th scope="col" class="f">Varianza $\Var$</th><th scope="col" class="f">$\text{MSE}$</th></tr>
           </thead>
           <tbody>
             <tr>
@@ -472,7 +477,7 @@
     <div class="table-wrap">
       <table class="tabla compact">
         <thead>
-          <tr><th class="f">Parámetro objetivo $\theta$</th><th class="f">Estimador puntual $\hat\theta$</th><th class="f">Error estándar $\sigma_{\hat\theta}$</th><th class="f">Propiedad / Cota máxima</th></tr>
+          <tr><th scope="col" class="f">Parámetro objetivo $\theta$</th><th scope="col" class="f">Estimador puntual $\hat\theta$</th><th scope="col" class="f">Error estándar $\sigma_{\hat\theta}$</th><th scope="col" class="f">Propiedad / Cota máxima</th></tr>
         </thead>
         <tbody>
           <tr>
@@ -634,7 +639,7 @@
       <div class="table-wrap">
         <table class="tabla compact">
           <thead>
-            <tr><th class="f">Desigualdad</th><th class="f">Hipótesis</th><th class="f">Cota / Relación</th></tr>
+            <tr><th scope="col" class="f">Desigualdad</th><th scope="col" class="f">Hipótesis</th><th scope="col" class="f">Cota / Relación</th></tr>
           </thead>
           <tbody>
             <tr>
@@ -868,7 +873,7 @@
     </div>
 
     <div class="table-wrap"><table class="tabla compact">
-      <thead><tr><th class="f">Modelo</th><th class="f">Parámetro desc.</th><th class="f">Estadístico suficiente $T$</th><th class="f">Factorización clave</th></tr></thead>
+      <thead><tr><th scope="col" class="f">Modelo</th><th scope="col" class="f">Parámetro desc.</th><th scope="col" class="f">Estadístico suficiente $T$</th><th scope="col" class="f">Factorización clave</th></tr></thead>
       <tbody>
         <tr><td class="f">$\text{Ber}(p)$</td><td class="f">$p$</td><td class="f">$T = \sum_{i=1}^n X_i$ (o $\bar X$)</td><td class="f">$g(t,p) = p^t(1-p)^{n-t}$, $h(\mathbf{x}) = 1$</td></tr>
         <tr><td class="f">$\text{Pois}(\lambda)$</td><td class="f">$\lambda$</td><td class="f">$T = \sum_{i=1}^n X_i$ (o $\bar X$)</td><td class="f">$g(t,\lambda) = e^{-n\lambda}\lambda^t$, $h(\mathbf{x}) = \big(\prod_{i=1}^n x_i!\big)^{-1}$</td></tr>
@@ -916,7 +921,7 @@
     </div>
 
     <div class="table-wrap"><table class="tabla compact">
-      <thead><tr><th class="f">Modelo</th><th class="f">$c_j(\boldsymbol{\theta})$</th><th class="f">$T_j(x)$</th><th class="f">$d(\boldsymbol{\theta})$</th><th class="f">$S(x)$</th><th class="f">Soporte $A$</th><th class="f">Suficiente (EMV)</th></tr></thead>
+      <thead><tr><th scope="col" class="f">Modelo</th><th scope="col" class="f">$c_j(\boldsymbol{\theta})$</th><th scope="col" class="f">$T_j(x)$</th><th scope="col" class="f">$d(\boldsymbol{\theta})$</th><th scope="col" class="f">$S(x)$</th><th scope="col" class="f">Soporte $A$</th><th scope="col" class="f">Suficiente (EMV)</th></tr></thead>
       <tbody>
         <tr><td class="f">$\text{Ber}(\theta)$</td><td class="f">$\ln\frac{\theta}{1-\theta}$</td><td class="f">$x$</td><td class="f">$\ln(1-\theta)$</td><td class="f">$0$</td><td class="f">$\{0, 1\}$</td><td class="f">$\sum X_i$ ($\hat\theta = \bar X$)</td></tr>
         <tr><td class="f">$\text{Pois}(\lambda)$</td><td class="f">$\ln\lambda$</td><td class="f">$x$</td><td class="f">$-\lambda$</td><td class="f">$-\ln(x!)$</td><td class="f">$\{0, 1, 2, \dots\}$</td><td class="f">$\sum X_i$ ($\hat\lambda = \bar X$)</td></tr>
@@ -971,7 +976,7 @@
     </div>
 
     <div class="table-wrap"><table class="tabla compact">
-      <thead><tr><th class="f">Modelo</th><th class="f">Objetivo</th><th class="f">Suficiente completo $T$</th><th class="f">MVUE</th><th class="f">Varianza / nota</th></tr></thead>
+      <thead><tr><th scope="col" class="f">Modelo</th><th scope="col" class="f">Objetivo</th><th scope="col" class="f">Suficiente completo $T$</th><th scope="col" class="f">MVUE</th><th scope="col" class="f">Varianza / nota</th></tr></thead>
       <tbody>
         <tr><td class="f">$\text{Ber}(p),\ \text{Pois}(\lambda),\ \text{Exp}(\beta),\ N(\mu,\sigma^2)$</td><td class="f">$p,\ \lambda,\ \beta,\ \mu$</td><td class="f">$\sum_{i=1}^n X_i$</td><td class="f">$\bar X$</td><td class="f">Coincide con el EMV</td></tr>
         <tr><td class="f">$\text{Weibull}(\theta)$ ($f = \frac{2y}{\theta}e^{-y^2/\theta},\ y &gt; 0$)</td><td class="f">$\theta$</td><td class="f">$\sum_{i=1}^n X_i^2 \sim \text{Gamma}(n,\theta)$</td><td class="f">$\dfrac{1}{n}\sum_{i=1}^n X_i^2$</td><td class="f">$\Var = \dfrac{\theta^2}{n}$ ($X_i^2 \sim \text{Exp}(\theta)$)</td></tr>
@@ -994,7 +999,7 @@
       <p>El <b>percentil 100$p$</b> es el $x_p$ con área $p$ a la izquierda; el valor crítico al $5\%$ es el <b>percentil 95</b>.</p>
     </div>
     <div class="table-wrap"><table class="tabla compact">
-      <thead><tr><th class="f">Tabla</th><th class="f">Qué da</th><th class="f">Valor crítico de clase</th></tr></thead>
+      <thead><tr><th scope="col" class="f">Tabla</th><th scope="col" class="f">Qué da</th><th scope="col" class="f">Valor crítico de clase</th></tr></thead>
       <tbody>
         <tr><td class="f">$Z$ (normal)</td><td class="f">fila $\nu=\infty$ de la $t$, o tabla aparte: $\Phi(z)=\P(Z\le z)$</td><td class="f">$z_\alpha$: usa $\Phi(z_\alpha)=1-\alpha$, y $\Phi(-z)=1-\Phi(z)$</td></tr>
         <tr><td class="f">$\chi^2$</td><td class="f">fila $\nu$, columna $p$: $\P(\chi^2_{(\nu)}\le x)=p$</td><td class="f">$\chi^2_{(\nu),\alpha}$ = columna $1-\alpha$</td></tr>
@@ -1014,7 +1019,7 @@
   <section>
     <h2 id="mapa">26. Mapa rápido: qué usar en cada caso</h2>
     <div class="table-wrap"><table class="tabla compact text-left">
-      <thead><tr><th>Si te piden…</th><th>Usa</th><th>Fórmula clave</th></tr></thead>
+      <thead><tr><th scope="col">Si te piden…</th><th scope="col">Usa</th><th scope="col">Fórmula clave</th></tr></thead>
       <tbody>
         <tr><td>Suma de v.a. independientes con FGM conocida</td><td>Método FGM (§3)</td><td>$M_{\sum X_i}=\prod M_{X_i}$ + unicidad</td></tr>
         <tr><td>Distribución de $U=h(Y)$, $h$ monótona</td><td>Jacobiano 1D (§8)</td><td>$f_U(u)=f_Y(h^{-1}(u))|dh^{-1}/du|$</td></tr>
@@ -1067,8 +1072,8 @@
   </section>
 
 </main>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="../assets/js/stats.js"></script>
 <script src="../assets/js/plot.js"></script>
 <script src="../assets/js/site.js"></script>

@@ -23,11 +23,34 @@
     const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     return v || fallback;
   }
+  let colorProbe = null;
+  function resolveCssColor(expr, fallback) {
+    if (!expr || typeof document === 'undefined') return fallback;
+    if (!colorProbe) {
+      colorProbe = document.createElement('span');
+      colorProbe.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;visibility:hidden;';
+      colorProbe.setAttribute('aria-hidden', 'true');
+    }
+    const host = document.body || document.documentElement;
+    if (host && colorProbe.parentNode !== host) host.appendChild(colorProbe);
+    colorProbe.style.color = '';
+    colorProbe.style.color = expr;
+    if (!colorProbe.style.color) return fallback;
+    const computed = getComputedStyle(colorProbe).color;
+    return computed || fallback;
+  }
+  function cssColorVar(name, fallback) {
+    const raw = cssVar(name, fallback);
+    if (raw && raw.includes('light-dark(')) return resolveCssColor(`var(${name})`, fallback || raw);
+    return raw;
+  }
   function resolveColor(c) {
-    if (!c) return cssVar('--plot-c1', '#55247A');
+    if (!c) return cssColorVar('--plot-c1', '#55247A');
     const map = { c1: '--plot-c1', c2: '--plot-c2', c3: '--plot-c3', c4: '--plot-c4', c5: '--plot-c5', c6: '--plot-c6',
       accent: '--accent', muted: '--muted', ink: '--ink', good: '--good', bad: '--bad', grid: '--plot-grid', bg: '--surface' };
-    return map[c] ? cssVar(map[c], '#888') : c;
+    if (map[c]) return cssColorVar(map[c], '#888');
+    if (typeof c === 'string' && (c.includes('light-dark(') || c.startsWith('var('))) return resolveCssColor(c, c);
+    return c;
   }
 
   function font(px, weight = '') { return `${weight} ${px}px ${cssVar('--font-ui', 'system-ui, sans-serif')}`.trim(); }

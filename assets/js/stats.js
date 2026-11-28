@@ -329,7 +329,7 @@
     sum: a => a.reduce((s, x) => s + x, 0),
     min: a => a.reduce((m, x) => x < m ? x : m, Infinity),
     max: a => a.reduce((m, x) => x > m ? x : m, -Infinity),
-    sorted: a => a.slice().sort((x, y) => x - y),
+    sorted: a => a.toSorted((x, y) => x - y),
     // proporción empírica de una condición
     prop: (a, pred) => a.reduce((s, x) => s + (pred(x) ? 1 : 0), 0) / a.length,
     // replica una función f(rng) M veces

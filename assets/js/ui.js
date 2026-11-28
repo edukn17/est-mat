@@ -61,25 +61,112 @@
   function buildLayout() {
     const main = document.getElementById('contenido') || document.querySelector('main');
     if (!main) return;
+    if (!main.id) main.id = 'contenido';
     main.classList.add('content');
 
+    const idx = flat.findIndex(it => it.id === PAGE);
+
+    const skipLink = el('a', { href: '#' + main.id, class: 'skip-link visually-hidden' }, 'Saltar al contenido');
+    const menuBtn = el('button', {
+      class: 'icon-btn menu-btn',
+      id: 'menu-btn',
+      type: 'button',
+      'aria-label': 'Abrir menú',
+      'aria-expanded': 'false',
+      'aria-controls': 'sidenav-drawer',
+      html: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>',
+    });
+
+    let crumb = null;
+    if (idx >= 0 && PAGE !== 'inicio') {
+      const parts = flat[idx].title.split(' · ');
+      const shortTitle = parts.length > 1 ? parts[0] : flat[idx].title;
+      crumb = el('div', { class: 'crumb' },
+        el('span', { class: 'crumb-group' }, flat[idx].group),
+        el('span', { class: 'crumb-sep', 'aria-hidden': 'true' }, '/'),
+        el('span', { class: 'crumb-title' }, shortTitle),
+      );
+    }
+    const readProg = el('div', { class: 'read-progress', 'aria-hidden': 'true' });
+
     const top = el('header', { class: 'topbar' },
-      el('button', { class: 'icon-btn menu-btn', 'aria-label': 'Abrir menú', onclick: () => body.classList.toggle('nav-open') }, '☰'),
+      menuBtn,
       el('a', { class: 'brand', href: ROOT + 'index.html' }, el('span', { class: 'brand-mark' }, 'Σ'), ' Estadística Matemática'),
+      crumb,
       el('span', { class: 'spacer' }),
-      el('button', { class: 'icon-btn', id: 'theme-btn', 'aria-label': 'Cambiar tema', title: 'Tema claro/oscuro', onclick: toggleTheme }, '◐'),
+      el('button', {
+        class: 'icon-btn',
+        id: 'theme-btn',
+        type: 'button',
+        'aria-label': 'Cambiar tema',
+        title: 'Tema claro/oscuro',
+        onclick: toggleTheme,
+        html: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg>',
+      }),
+      readProg,
     );
 
-    const nav = el('nav', { class: 'sidenav', 'aria-label': 'Secciones de la guía' });
+    if (!(typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('animation-timeline', 'scroll()'))) {
+      const updateReadProgress = () => {
+        const docEl = document.documentElement;
+        const scrollable = docEl.scrollHeight - window.innerHeight;
+        const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+        readProg.style.transform = `scaleX(${ratio})`;
+      };
+      updateReadProgress();
+      window.addEventListener('scroll', updateReadProgress, { passive: true });
+    }
+
+    const mqMobile = window.matchMedia && matchMedia('(max-width: 900px)');
+    function setNavOpen(open) {
+      body.classList.toggle('nav-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      main.inert = Boolean(open && mqMobile && mqMobile.matches);
+    }
+    menuBtn.addEventListener('click', () => setNavOpen(!body.classList.contains('nav-open')));
+
+    const nav = el('nav', { class: 'sidenav', id: 'sidenav-drawer', 'aria-label': 'Secciones de la guía' });
+    const groupCounts = [];
     for (const g of EM.SITE || []) {
-      nav.append(el('div', { class: 'nav-group' }, g.group));
+      const grpEl = el('div', { class: 'nav-group' }, el('span', {}, g.group));
+      if (g.items.length > 1) {
+        const countEl = el('span', { class: 'nav-count' });
+        grpEl.append(countEl);
+        groupCounts.push({ countEl, items: g.items });
+      }
+      nav.append(grpEl);
       for (const it of g.items) {
         const done = store.get(doneKey(it.id)) === '1';
-        nav.append(el('a', { href: ROOT + it.href, class: 'nav-link' + (it.id === PAGE ? ' active' : '') + (done ? ' done' : ''), onclick: () => body.classList.remove('nav-open') },
-          el('span', { class: 'nav-check' }, done ? '✓' : ''), it.title));
+        nav.append(el('a', {
+          href: ROOT + it.href,
+          class: 'nav-link' + (it.id === PAGE ? ' active' : '') + (done ? ' done' : ''),
+          'aria-current': it.id === PAGE ? 'page' : false,
+          onclick: () => setNavOpen(false),
+        }, el('span', { class: 'nav-check' }, done ? '✓' : ''), it.title));
       }
     }
-    const scrim = el('div', { class: 'scrim', onclick: () => body.classList.remove('nav-open') });
+    function syncNavCounts() {
+      for (const { countEl, items } of groupCounts) {
+        let n = 0;
+        for (const it of items) if (store.get(doneKey(it.id)) === '1') n++;
+        countEl.textContent = n + '/' + items.length;
+      }
+    }
+    syncNavCounts();
+    const scrim = el('div', { class: 'scrim', onclick: () => setNavOpen(false) });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && body.classList.contains('nav-open')) {
+        setNavOpen(false);
+        menuBtn.focus();
+      }
+    });
+    mqMobile?.addEventListener?.('change', e => {
+      if (!e.matches) {
+        setNavOpen(false);
+        main.inert = false;
+      }
+    });
 
     // índice de la página a partir de los h2
     const heads = [...main.querySelectorAll('h2')];
@@ -88,19 +175,48 @@
       toc = el('aside', { class: 'toc' }, el('div', { class: 'toc-title' }, 'En esta página'));
       heads.forEach((h, i) => {
         if (!h.id) h.id = 'sec-' + (i + 1);
+        if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1');
         toc.append(el('a', { href: '#' + h.id }, h.textContent.replace(/\s+/g, ' ')));
       });
     }
+
+    const sentinel = el('div', { class: 'scroll-sentinel', 'aria-hidden': 'true' });
+    main.prepend(sentinel);
+    const backToTop = el('a', {
+      href: '#' + main.id,
+      class: 'back-to-top',
+      'aria-label': 'Volver arriba',
+      title: 'Volver arriba',
+      html: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>',
+    });
+    if ('IntersectionObserver' in window) {
+      const bttObs = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const visible = !entry.isIntersecting;
+          backToTop.classList.toggle('is-visible', visible);
+          if (!visible && document.activeElement === backToTop) {
+            if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
+            main.focus({ preventScroll: true });
+          }
+        }
+      });
+      bttObs.observe(sentinel);
+    }
+    backToTop.addEventListener('focusout', e => {
+      if (!backToTop.classList.contains('is-visible') && !e.relatedTarget) {
+        if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
+        main.focus({ preventScroll: true });
+      }
+    });
 
     const shell = el('div', { class: 'shell' });
     main.parentNode.insertBefore(shell, main);
     shell.append(nav, main);
     if (toc) shell.append(toc);
-    body.prepend(top);
-    body.append(scrim);
+    body.prepend(skipLink, top);
+    body.append(backToTop, scrim);
 
     // anterior / siguiente + progreso
-    const idx = flat.findIndex(it => it.id === PAGE);
     if (idx >= 0) {
       const foot = el('footer', { class: 'page-foot' });
       const chk = el('input', { type: 'checkbox', id: 'done-chk' });
@@ -109,6 +225,7 @@
         store.set(doneKey(PAGE), chk.checked ? '1' : '0');
         const a = nav.querySelector('.nav-link.active');
         if (a) { a.classList.toggle('done', chk.checked); a.querySelector('.nav-check').textContent = chk.checked ? '✓' : ''; }
+        syncNavCounts();
       });
       if (PAGE !== 'inicio') foot.append(el('label', { class: 'done-label' }, chk, ' Marcar esta sección como estudiada'));
       const pn = el('div', { class: 'prevnext' });
@@ -121,23 +238,95 @@
     }
 
     // resaltar sección activa del índice
-    if (toc && 'IntersectionObserver' in window) {
+    if (toc) {
       const links = [...toc.querySelectorAll('a')];
-      const obs = new IntersectionObserver(entries => {
-        entries.forEach(e => { if (e.isIntersecting) { links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id)); } });
-      }, { rootMargin: '0px 0px -70% 0px' });
-      heads.forEach(h => obs.observe(h));
+      const supportsSTG = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('scroll-target-group: auto');
+      if (supportsSTG) {
+        const syncAriaCurrent = () => {
+          let cur = null;
+          try { cur = toc.querySelector('a:target-current'); } catch (e) { /* ignorar */ }
+          links.forEach(l => {
+            if (l === cur) l.setAttribute('aria-current', 'true');
+            else l.removeAttribute('aria-current');
+          });
+        };
+        syncAriaCurrent();
+        document.addEventListener('scrollend', syncAriaCurrent, { passive: true });
+      } else if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(entries => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              links.forEach(l => {
+                const hit = l.getAttribute('href') === '#' + e.target.id;
+                l.classList.toggle('active', hit);
+                if (hit) l.setAttribute('aria-current', 'true');
+                else l.removeAttribute('aria-current');
+              });
+            }
+          });
+        }, { rootMargin: '0px 0px -70% 0px' });
+        heads.forEach(h => obs.observe(h));
+      }
+    }
+
+    // tablas responsivas accesibles por teclado
+    let lastHeading = '';
+    for (const node of main.querySelectorAll('h2, h3, .table-wrap')) {
+      if (node.matches('h2, h3')) {
+        lastHeading = node.textContent.replace(/\s+/g, ' ').trim();
+        continue;
+      }
+      if (!node.hasAttribute('tabindex')) node.setAttribute('tabindex', '0');
+      if (!node.hasAttribute('role')) node.setAttribute('role', 'region');
+      if (!node.hasAttribute('aria-label') && !node.hasAttribute('aria-labelledby')) {
+        const cap = node.querySelector('table caption');
+        const capText = cap ? cap.textContent.replace(/\s+/g, ' ').trim() : '';
+        node.setAttribute('aria-label', capText || lastHeading || 'Tabla desplazable');
+      }
+    }
+  }
+
+  function getThemeMeta() {
+    let meta = document.querySelector('meta[name="color-scheme"]');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.name = 'color-scheme';
+      (document.head || document.documentElement).appendChild(meta);
+    }
+    return meta;
+  }
+
+  function applyTheme(t) {
+    const meta = getThemeMeta();
+    if (t === 'light' || t === 'dark') {
+      document.documentElement.setAttribute('data-theme', t);
+      meta.content = t;
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+      meta.content = 'light dark';
     }
   }
 
   function toggleTheme() {
-    const cur = document.documentElement.getAttribute('data-theme') ||
-      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const sys = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    const cur = document.documentElement.getAttribute('data-theme') || sys;
     const next = cur === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    store.set('em-theme', next);
+    if (next === sys) {
+      try { localStorage.removeItem('em-theme'); } catch (e) { /* ignorar */ }
+      applyTheme(null);
+    } else {
+      store.set('em-theme', next);
+      applyTheme(next);
+    }
     document.dispatchEvent(new Event('em-theme'));
   }
+
+  window.addEventListener('storage', e => {
+    if (e.key === 'em-theme') {
+      applyTheme(e.newValue === 'light' || e.newValue === 'dark' ? e.newValue : null);
+      document.dispatchEvent(new Event('em-theme'));
+    }
+  });
 
   // ---------------- Widgets ----------------
   // Deslizador con etiqueta y valor. Devuelve {input, value, set(v)}
@@ -149,13 +338,19 @@
     const labelHtml = o.tex ? tex(o.tex) : (o.label || '');
     const wrap = el('label', { class: 'slider' }, el('span', { class: 'slider-label', html: labelHtml }), input, out);
     host.append(wrap);
+    function syncSlider() {
+      input.style.setProperty('--attr-min', input.min || 0);
+      input.style.setProperty('--attr-max', input.max || 100);
+      input.style.setProperty('--control-value', input.value);
+    }
     const api = {
       input,
       get value() { return parseFloat(input.value); },
-      set(v) { input.value = v; out.textContent = fmt(parseFloat(input.value)); },
+      set(v) { input.value = v; syncSlider(); out.textContent = fmt(parseFloat(input.value)); },
     };
+    syncSlider();
     out.textContent = fmt(parseFloat(input.value));
-    input.addEventListener('input', () => { out.textContent = fmt(api.value); o.onInput && o.onInput(api.value); });
+    input.addEventListener('input', () => { syncSlider(); out.textContent = fmt(api.value); o.onInput && o.onInput(api.value); });
     return api;
   }
   function button(container, label, onClick, o = {}) {

@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <title>Cómo leer las tablas</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="../assets/css/style.css">
 <script src="../assets/js/theme.js"></script>
 <style>
@@ -14,7 +19,7 @@
   table.tabla.dat th, table.tabla.dat td { padding: 4px 9px; }
   table.tabla.dat td[data-c] { cursor: pointer; }
   table.tabla.dat td[data-c]:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
-  table.tabla.dat td.rowh { position: sticky; left: 0; z-index: 1; background: var(--surface-2); font-weight: 600; }
+  table.tabla.dat .rowh { position: sticky; left: 0; z-index: 1; background: var(--surface-2); font-weight: 600; }
   table.tabla.dat thead th.rowh { left: 0; z-index: 3; }
   table.tabla.dat thead th { z-index: 2; }
   table.tabla.dat thead th small { display: block; font-weight: 400; color: var(--muted); font-size: 11px; }
@@ -81,7 +86,7 @@
     <h3 id="diccionario">Diccionario: qué columna mirar</h3>
     <div class="table-wrap">
       <table class="tabla text-left">
-        <thead><tr><th>Te piden…</th><th>Significa</th><th>Columna(s) de la tabla</th></tr></thead>
+        <thead><tr><th scope="col">Te piden…</th><th scope="col">Significa</th><th scope="col">Columna(s) de la tabla</th></tr></thead>
         <tbody>
           <tr><td>valor crítico de cola derecha: $t_{(\nu),\alpha}$, $\chi^2_{(\nu),\alpha}$, $F_{(\nu_1,\nu_2,\alpha)}$, $z_\alpha$</td><td>$\P(X>c)=\alpha$</td><td><b>$1-\alpha$</b></td></tr>
           <tr><td>valor con área $\alpha$ a la izquierda (cola izquierda, “percentil $100\alpha$”)</td><td>$\P(X\le c)=\alpha$</td><td>χ²: columna $\alpha$. t y z: $-$(columna $1-\alpha$). F: recíproco $1/F_{(\nu_2,\nu_1,\alpha)}$</td></tr>
@@ -163,7 +168,7 @@
     <p><b>Cómo está organizada:</b> un <b>bloque por cada $\nu_2$</b> (grados de libertad del <b>denominador</b>). Dentro de cada bloque las filas son $q$ = 0.500, 0.600, 0.667, 0.750, 0.800, 0.900, 0.950, 0.975, 0.990, 0.999 y las columnas son $\nu_1$ (<b>numerador</b>) = 2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 30, 50, ∞.</p>
     <div class="table-wrap">
       <table class="tabla">
-        <thead><tr><th>Bloques $\nu_2$</th><th>filas q = 0.500 … 0.800</th><th>filas q = 0.900 … 0.999</th></tr></thead>
+        <thead><tr><th scope="col">Bloques $\nu_2$</th><th scope="col">filas q = 0.500 … 0.800</th><th scope="col">filas q = 0.900 … 0.999</th></tr></thead>
         <tbody>
           <tr><td>1 – 8</td><td>pág. 1</td><td>pág. 2</td></tr>
           <tr><td>9 – 17</td><td>pág. 3</td><td>pág. 4</td></tr>
@@ -255,7 +260,7 @@
       $$x_q\big(\chi^2_{(\nu)}\big)\approx \nu\left(1-\frac{2}{9\nu}+z_q\sqrt{\frac{2}{9\nu}}\right)^{3},\qquad z_q\text{ de la fila }\infty\text{ de la t}.$$</p>
     <div class="table-wrap">
       <table class="tabla">
-        <thead><tr><th>Caso</th><th>Filas vecinas</th><th>Interpolado</th><th>Conservador</th><th>Exacto</th><th>Error interp.</th></tr></thead>
+        <thead><tr><th scope="col">Caso</th><th scope="col">Filas vecinas</th><th scope="col">Interpolado</th><th scope="col">Conservador</th><th scope="col">Exacto</th><th scope="col">Error interp.</th></tr></thead>
         <tbody>
           <tr><td>t, ν=32, 97.5%</td><td>30: 2.042 · 35: 2.030</td><td>2.0372</td><td>2.042</td><td>2.0369</td><td>+0.0003</td></tr>
           <tr><td>t, ν=70, 97.5%</td><td>60: 2.000 · ∞: 1.960</td><td>1.9943 (en 1/ν)</td><td>2.000</td><td>1.9944</td><td>−0.0001</td></tr>
@@ -405,8 +410,8 @@
   </section>
 
 </main>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="../assets/js/stats.js"></script>
 <script src="../assets/js/plot.js"></script>
 <script src="../assets/js/site.js"></script>
@@ -1350,16 +1355,16 @@ const FLAGS = {"chi|8|0.999":{"t":"cifra","ex":26.1245},"F|1|0.667|20":{"t":"cif
     function render(b) {
       block = b;
       const head = headFor(tab), rows = rowsFor(tab, b);
-      table.innerHTML = '';
+      table.replaceChildren();
       const thead = el('thead'), tr = el('tr');
-      head.forEach((h, i) => tr.append(el('th', { class: i === 0 ? 'rowh' : null, 'data-c': i === 0 ? null : String(i - 1), html: h })));
+      head.forEach((h, i) => tr.append(el('th', { scope: 'col', class: i === 0 ? 'rowh' : null, 'data-c': i === 0 ? null : String(i - 1), html: h })));
       thead.append(tr); table.append(thead);
       const tbody = el('tbody');
       rows.forEach((row, r) => {
-        const trr = el('tr', {}, el('td', { class: 'rowh' }, row.label));
+        const trr = el('tr', {}, el('th', { scope: 'row', class: 'rowh' }, row.label));
         row.cells.forEach((cl, c) => {
           const f = cl.flag ? (tab === 'F' ? FLAGS[`F|${b}|${TAB.F.q[r]}|${TAB.F.n1[c]}`] : FLAGS[`${tab}|${TB[tab].labels[r]}|${TB[tab].q[c]}`]) : null;
-          trr.append(el('td', { 'data-r': String(r), 'data-c': String(c), class: [cl.flag ? 'f-' + cl.flag : '', cl.pg2 ? 'pg2' : ''].join(' ').trim() || null, title: flagTitle(f) }, cl.str));
+          trr.append(el('td', { 'data-r': String(r), 'data-c': String(c), tabindex: '0', class: [cl.flag ? 'f-' + cl.flag : '', cl.pg2 ? 'pg2' : ''].join(' ').trim() || null, title: flagTitle(f) }, cl.str));
         });
         tbody.append(trr);
       });
@@ -1380,11 +1385,21 @@ const FLAGS = {"chi|8|0.999":{"t":"cifra","ex":26.1245},"F|1|0.667|20":{"t":"cif
       if (!silent && onPick) onPick(r, c, block);
     }
     table.addEventListener('click', e => { const td = e.target.closest('td[data-c]'); if (td) pick(+td.dataset.r, +td.dataset.c); });
+    table.addEventListener('keydown', e => {
+      const td = e.target.closest('td[data-c]');
+      if (!td) return;
+      if (e.key === 'Enter') pick(+td.dataset.r, +td.dataset.c);
+      else if (e.key === ' ') e.preventDefault();
+    });
+    table.addEventListener('keyup', e => {
+      const td = e.target.closest('td[data-c]');
+      if (td && e.key === ' ') pick(+td.dataset.r, +td.dataset.c);
+    });
     return { render, pick, wrap, get block() { return block; } };
   }
   // extracto: sólo las filas / bloques implicados, con las celdas resaltadas
   function renderExcerpt(host, locs, opts = {}) {
-    host.innerHTML = '';
+    host.replaceChildren();
     const groups = new Map();
     for (const l of locs) {
       const key = l.tab === 'F' ? 'F|' + l.b : l.tab;
@@ -1569,9 +1584,9 @@ const FLAGS = {"chi|8|0.999":{"t":"cifra","ex":26.1245},"F|1|0.667|20":{"t":"cif
     function run() {
       const sp = spec(), mode = selM.value, v = parseVal(inV.value);
       const bad = (sp.d === 't' || sp.d === 'chi2') ? isNaN(sp.nu) || (sp.d === 'chi2' && !isFinite(sp.nu)) : sp.d === 'F' ? isNaN(sp.n1) || isNaN(sp.n2) : false;
-      if (bad) { out.set('<p class="warn">Escribe grados de libertad enteros ≥ 1 (en la t y la F también vale “∞”; la χ² necesita un ν finito).</p>'); exHost.innerHTML = ''; lastLocs = []; return; }
+      if (bad) { out.set('<p class="warn">Escribe grados de libertad enteros ≥ 1 (en la t y la F también vale “∞”; la χ² necesita un ν finito).</p>'); exHost.replaceChildren(); lastLocs = []; return; }
       const isProb = mode === 'der' || mode === 'izq' || mode === 'dos';
-      if (isNaN(v) || (isProb && (v <= 0 || v >= 1))) { out.set(`<p class="warn">${isProb ? 'α debe ser un número entre 0 y 1 (por ejemplo 0.05).' : 'Escribe un número x.'}</p>`); exHost.innerHTML = ''; lastLocs = []; return; }
+      if (isNaN(v) || (isProb && (v <= 0 || v >= 1))) { out.set(`<p class="warn">${isProb ? 'α debe ser un número entre 0 y 1 (por ejemplo 0.05).' : 'Escribe un número x.'}</p>`); exHost.replaceChildren(); lastLocs = []; return; }
       const X = mk(sp); const dt = distTex(sp);
       let html = '', shades = [], marks = [], locs = [];
       if (mode === 'der') {
@@ -1701,7 +1716,7 @@ const FLAGS = {"chi|8|0.999":{"t":"cifra","ex":26.1245},"F|1|0.667|20":{"t":"cif
     const selC = el('select'); ctl.append(el('label', { class: 'select' }, el('span', { class: 'slider-label' }, 'Columna'), selC));
     selC.addEventListener('change', run);
     function fillCols() {
-      selC.innerHTML = ''; TB[k].lab.forEach((l, c) => selC.append(el('option', { value: String(c) }, l)));
+      selC.replaceChildren(); TB[k].lab.forEach((l, c) => selC.append(el('option', { value: String(c) }, l)));
       selC.value = String(TB[k].q.findIndex(q => q === 0.975));
     }
     function run() {
