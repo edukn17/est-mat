@@ -45,7 +45,7 @@
     return raw;
   }
   function resolveColor(c) {
-    if (!c) return cssColorVar('--plot-c1', '#00A63D');
+    if (!c) return cssColorVar('--plot-c1', '#008080');
     const map = { c1: '--plot-c1', c2: '--plot-c2', c3: '--plot-c3', c4: '--plot-c4', c5: '--plot-c5', c6: '--plot-c6',
       accent: '--accent', muted: '--muted', ink: '--ink', good: '--good', bad: '--bad', grid: '--plot-grid', bg: '--surface' };
     if (map[c]) return cssColorVar(map[c], '#888');
